@@ -12,5 +12,15 @@ class TestSentimentAnalysis(unittest.TestCase):
         self.assertLess(response["score"], -0.5)
         self.assertEqual(response["label"], "SENT_NEGATIVE")
 
+    def test_neutral(self):
+        response = sentiment_analyzer("I am neutral with Python")
+        self.assertLess(response["score"], 0.5)
+        self.assertGreater(response["score"], -0.5)
+        self.assertEqual(response["label"], "SENT_NEUTRAL")
+
+    def test_error(self):
+        response = sentiment_analyzer("")
+        self.assertIsNone(response)
+
 if __name__ == '__main__':
     unittest.main()
